@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- رأس أمر البيع: حقل السيارة المباعة -->
+  <record id="view_order_form_inherit_vehicle_header_v4" model="ir.ui.view">
+    <field name="name">sale.order.form.inherit.vehicle.header.v4</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet//group[1]" position="inside">
+        <group string="سيارة">
+          <field name="vehicle_id" domain="[('state','=','available')]" options="{'no_create': True}"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- سطور البيع: عرض هامش ربح السيارة فقط -->
+  <record id="view_order_form_inherit_vehicle_line_margin_v4" model="ir.ui.view">
+    <field name="name">sale.order.form.inherit.vehicle.line.margin.v4</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml">
+      <!-- في جدول السطور -->
+      <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position="after">
+        <field name="vehicle_profit_margin" readonly="1"/>
+      </xpath>
+      <!-- في فورم السطر -->
+      <xpath expr="//field[@name='order_line']/form//group" position="inside">
+        <group string="معلومات السيارة">
+          <field name="vehicle_profit_margin" readonly="1"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+</odoo>
