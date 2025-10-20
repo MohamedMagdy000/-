@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Checkbox under Vendor -->
+    <record id="purchase_order_form_inherit_car_checkbox" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.car.checkbox</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="purchase_car_mode" class="oe_inline"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Header button: add then apply invisible via attribute (Odoo 17) -->
+    <record id="purchase_order_form_inherit_receive_btn" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.receive.btn</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_receive_vehicle"
+                        type="object"
+                        string="تم الاستلام"
+                        class="btn-primary"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_receive_vehicle']" position="attributes">
+                <attribute name="invisible">state != 'purchase'</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Lines: vehicle + create button (use invisible attribute expression) -->
+    <record id="purchase_order_form_inherit_line_button" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.line.button</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/tree" position="inside">
+                <field name="vehicle_id" string="السيارة" optional="show"/>
+                <button name="action_open_vehicle_wizard_from_line"
+                        type="object"
+                        string="إنشاء سيارة"
+                        class="btn-primary">
+                    <attribute name="invisible">['|', ('vehicle_id','!=', False), ('parent.purchase_car_mode','=', False)]</attribute>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Wizard form -->
+    <record id="view_purchase_create_vehicle_wizard_form" model="ir.ui.view">
+        <field name="name">purchase.create.vehicle.wizard.form</field>
+        <field name="model">purchase.create.vehicle.wizard</field>
+        <field name="arch" type="xml">
+            <form string="شراء عربية">
+                <group>
+                    <field name="order_id" readonly="1"/>
+                    <field name="line_id" options="{'no_open': True}"/>
+                </group>
+                <group string="بيانات السيارة">
+                    <field name="name"/>
+                    <field name="vin"/>
+                    <field name="plate_no"/>
+                    <field name="model_year"/>
+                    <field name="color"/>
+                    <field name="used"/>
+                </group>
+                <group string="السعر">
+                    <field name="price_tax_included" readonly="1"/>
+                    <field name="currency_id" readonly="1"/>
+                </group>
+                <footer>
+                    <button string="إنشاء السيارة" type="object" class="btn-primary" name="action_create_vehicle"/>
+                    <button string="إلغاء" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

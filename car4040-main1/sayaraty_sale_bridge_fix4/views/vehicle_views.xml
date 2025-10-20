@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="vehicle_form_inherit_add_product" model="ir.ui.view">
+    <field name="name">vehicle.vehicle.form.inherit.add_product</field>
+    <field name="model">vehicle.vehicle</field>
+    <field name="inherit_id" ref="sayaraty.view_vehicle_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='sale_price']" position="after">
+        <field name="product_id"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

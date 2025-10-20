@@ -1,0 +1,41 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="view_order_form_vehicle_ext_v17" model="ir.ui.view">
+    <field name="name">purchase.order.form.vehicle.ext.v17</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='order_line']//tree" position="inside">
+        <field name="x_is_vehicle" optional="show"/>
+        <field name="x_vehicle_desc" attrs="{'invisible': [('x_is_vehicle', '=', False)]}" optional="hide"/>
+      </xpath>
+      <xpath expr="//field[@name='order_line']//form" position="inside">
+        <group>
+          <group>
+            <field name="x_is_vehicle"/>
+            <field name="x_vehicle_desc" attrs="{'invisible': [('x_is_vehicle', '=', False)]}"/>
+            <field name="x_vin" attrs="{'invisible': [('x_is_vehicle', '=', False)]}"/>
+          </group>
+          <group attrs="{'invisible': [('x_is_vehicle', '=', False)]}">
+            <field name="x_plate_no"/>
+            <field name="x_model_year"/>
+            <field name="x_color"/>
+          </group>
+        </group>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_order_line_tree_vehicle_ext_v17" model="ir.ui.view">
+    <field name="name">purchase.order.line.tree.vehicle.ext.v17</field>
+    <field name="model">purchase.order.line</field>
+    <field name="inherit_id" ref="purchase.purchase_order_line_tree"/>
+    <field name="arch" type="xml">
+      <xpath expr="//tree" position="inside">
+        <field name="x_is_vehicle" optional="show"/>
+        <field name="x_vehicle_desc" attrs="{'invisible': [('x_is_vehicle', '=', False)]}" optional="hide"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
